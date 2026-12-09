@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ben Kabongo — PhD candidate, Sorbonne Université</title>
+  <meta name="description" content="Ben Kabongo, PhD candidate at Sorbonne Université (MLIA, ISIR). Research on recommender systems, large language models, information retrieval and machine learning." />
+  <meta name="author" content="Ben Kabongo" />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:title" content="Ben Kabongo — PhD candidate, Sorbonne Université" />
+  <meta property="og:description" content="PhD candidate at Sorbonne Université (MLIA, ISIR): recommender systems, large language models and information retrieval." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/62559968?v=4" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    // Thème (mémorisé ou celui du système), appliqué avant l'affichage pour éviter un flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<!-- Ce fichier est un gabarit : le contenu de la page vient de data/content.js. -->
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell" id="top">
+    <aside class="profile" id="profile"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar"></header>
+      <main id="main"></main>
+      <footer class="footer" id="footer"></footer>
+    </div>
+  </div>
+
+  <dialog class="modal" id="bibModal" aria-labelledby="bibTitle">
+    <div class="modal__head">
+      <h3 id="bibTitle">Cite this paper</h3>
+      <button class="tool" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <pre class="modal__code"><code id="bibCode"></code></pre>
+    <div class="modal__foot"><button class="btn btn--solid btn--sm" id="bibCopy" type="button">Copy BibTeX</button></div>
+  </dialog>
+
+  <dialog class="modal modal--fig" id="figModal">
+    <div class="modal__head">
+      <span></span>
+      <button class="tool" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="figview"><img id="figImg" alt="" /></div>
+    <p class="figcap" id="figCap"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:20px;font-family:system-ui">This website needs JavaScript to display its content.</p></noscript>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
