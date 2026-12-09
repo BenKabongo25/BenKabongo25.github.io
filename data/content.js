@@ -78,12 +78,12 @@ window.SITE = {
     },
   ],
 
-  // Thèmes de recherche (icon : rec | llm | ir | ml)
+  // Thèmes de recherche
   interests: [
-    { icon: "rec", label: { en: "Recommender Systems", fr: "Systèmes de recommandation" } },
-    { icon: "llm", label: { en: "Large Language Models & NLP", fr: "Grands modèles de langue et TAL" } },
-    { icon: "ir",  label: { en: "Information Retrieval", fr: "Recherche d'information" } },
-    { icon: "ml",  label: { en: "Machine Learning", fr: "Apprentissage automatique" } },
+    { label: { en: "Recommender Systems", fr: "Systèmes de recommandation" } },
+    { label: { en: "Large Language Models & NLP", fr: "Grands modèles de langue et TAL" } },
+    { label: { en: "Information Retrieval", fr: "Recherche d'information" } },
+    { label: { en: "Machine Learning", fr: "Apprentissage automatique" } },
   ],
 
   // Projets en cours, affichés sur l'accueil.
@@ -391,52 +391,39 @@ window.SITE = {
     lab: { label: { en: "MLIA team, ISIR", fr: "Équipe MLIA, ISIR" }, url: "https://www.isir.upmc.fr/equipes/mlia/" },
     school: { label: { en: "EDITE doctoral school, Sorbonne Université", fr: "École doctorale EDITE, Sorbonne Université" }, url: "https://www.sorbonne-universite.fr/" },
     url: "https://theses.fr/s419491",
+    // Résumé officiel (theses.fr), découpé en axes ; « papers » renvoie aux publications associées.
     intro: [
       {
-        en: "This thesis builds recommender systems based on collaborative filtering but constructed in <b>text-based representation spaces</b>, using large language models. Combining sentiment analysis and profile learning, the goal is to learn user representations that serve two purposes: predicting the items a user is likely to be interested in, and generating the reviews or explanations this user might write about them. Recommendations thus become both more relevant and easier to justify.",
-        fr: "Cette thèse construit des systèmes de recommandation fondés sur le filtrage collaboratif, mais bâtis dans des <b>espaces de représentation textuels</b>, à l'aide de grands modèles de langue. En combinant analyse de sentiments et apprentissage de profils, l'objectif est d'apprendre des représentations d'utilisateurs qui servent deux buts : prédire les items susceptibles d'intéresser un utilisateur, et générer les avis ou les explications qu'il pourrait écrire à leur sujet. Les recommandations deviennent ainsi à la fois plus pertinentes et plus faciles à justifier.",
+        en: "This PhD topic aims to build and evaluate new recommender systems based on collaborative filtering but constructed in text-based representation spaces.",
+        fr: "Ce sujet de thèse vise à construire et évaluer de nouveaux systèmes de recommandation basés sur le filtrage collaboratif mais bâtis dans des espaces de représentation textuelle.",
       },
     ],
     axes: [
       {
-        title: { en: "Explainable recommendation from reviews", fr: "Recommandation explicable à partir des avis" },
+        title: { en: "Text-based user representations for recommendation and explanation", fr: "Représentations textuelles des utilisateurs pour la recommandation et l'explication" },
         text: {
-          en: "Models that jointly learn global and aspect-level representations of users and items from their reviews, predict ratings, and generate personalized reviews that serve as explanations.",
-          fr: "Des modèles qui apprennent conjointement, à partir des avis, des représentations globales et par aspect des utilisateurs et des items, prédisent les notes et génèrent des revues personnalisées qui servent d'explications.",
+          en: "By combining sentiment-analysis techniques and profile learning, we propose to learn versatile user representations. These representations serve a dual purpose: on the one hand, to accurately predict the items likely to interest a user; on the other, to generate the reviews or opinions that the user might write about those items. The goal is to improve recommendation relevance through a deeper understanding of the user, while facilitating the explainability of choices via generated explanatory text.",
+          fr: "En combinant des techniques d'analyse de sentiments et d'apprentissage de profils, nous proposons d'apprendre des représentations d'utilisateur versatiles. Ces représentations ont une double vocation : d'une part, prédire précisément les items susceptibles d'intéresser l'utilisateur ; d'autre part, générer les revues ou avis que l'utilisateur pourrait écrire sur ces items. L'objectif est ainsi d'améliorer la pertinence des recommandations grâce à une compréhension approfondie de l'utilisateur, tout en facilitant l'explicabilité des choix effectués par la génération de textes explicatifs.",
         },
-        papers: ["kabongo2025aura", "kabongo2025elixir"],
+        papers: ["kabongo2025aura", "kabongo2025elixir", "kabongo2026lmstar"],
       },
       {
-        title: { en: "Evaluating explanations, and ranking them", fr: "Évaluer les explications, et les classer" },
+        title: { en: "Dialogue-based information retrieval", fr: "Recherche d'information fondée sur le dialogue" },
         text: {
-          en: "Standard metrics reward fluent text without checking that it is supported by the evidence. This axis measures the factual consistency of generated explanations at the level of atomic statements, then reformulates explainable recommendation as the ranking of statements extracted from reviews, which allows reproducible evaluation with ranking metrics. Ongoing work studies how to personalize statement ranking beyond popularity-based baselines.",
-          fr: "Les métriques usuelles récompensent un texte fluide sans vérifier qu'il est étayé par les informations disponibles. Cet axe mesure la cohérence factuelle des explications générées au niveau d'énoncés atomiques, puis reformule la recommandation explicable comme le classement d'énoncés extraits des avis, ce qui permet une évaluation reproductible avec des métriques de classement. Des travaux en cours étudient comment personnaliser ce classement au-delà des baselines fondées sur la popularité.",
-        },
-        papers: ["kabongo2026factual", "kabongo2026rank", "kabongo2026lmstar"],
-      },
-      {
-        title: { en: "Natural-language profiles and atomic preferences", fr: "Profils en langage naturel et préférences atomiques" },
-        text: {
-          en: "Current work represents users and items with natural-language profiles, optimized so that a frozen language model can explain an interaction from the profiles alone. It also decomposes reviews into atomic preference statements, to reason over fine-grained preferences for rating prediction and profile modeling.",
-          fr: "Les travaux en cours représentent les utilisateurs et les items par des profils en langage naturel, optimisés pour qu'un modèle de langue figé puisse expliquer une interaction à partir des seuls profils. Ils décomposent aussi les avis en énoncés de préférences atomiques, afin de raisonner sur des préférences fines pour la prédiction de notes et la modélisation des profils.",
+          en: "In a second phase, the thesis explores dialogue-based information retrieval systems. Such a dialogue should allow refining the user's query in terms of relevance, but also engage directly with the profile itself, making it more transparent, controllable and directly modifiable by the user.",
+          fr: "Dans un second temps, l'idée de cette thèse est d'exploiter les systèmes de recherche d'information basés sur le dialogue. Un dialogue qui doit permettre d'affiner la requête utilisateur sur le plan de la pertinence, mais aussi un dialogue tourné vers le profil lui-même, afin de le rendre plus transparent, contrôlable et modifiable directement par l'utilisateur.",
         },
         papers: [],
-        note: { en: "Ongoing work.", fr: "Travaux en cours." },
       },
       {
-        title: { en: "Conversational recommendation and retrieval", fr: "Recommandation et recherche d'information conversationnelles" },
+        title: { en: "Evaluation of generated text", fr: "Évaluation des textes générés" },
         text: {
-          en: "In a later phase, dialogue is used to refine the user's information need, but also to expose the user profile itself, so that it becomes transparent, controllable and directly editable by the user.",
-          fr: "Dans une phase ultérieure, le dialogue sert à affiner le besoin d'information de l'utilisateur, mais aussi à exposer le profil utilisateur lui-même, afin qu'il devienne transparent, contrôlable et directement modifiable par l'utilisateur.",
+          en: "Finally, this work includes a substantial evaluative component, addressing the specific challenges of assessing automatically generated text. Large language models (LLMs) require the creation and validation of new evaluation metrics, tailored to the personalized approaches proposed in this thesis.",
+          fr: "Enfin, ces travaux incluent une importante dimension évaluative, liée aux défis spécifiques à l'évaluation de textes générés automatiquement. Les grands modèles de langue (LLM) nécessitent en effet la création et la validation de nouvelles métriques d'évaluation, adaptées aux approches personnalisées proposées dans cette thèse.",
         },
-        papers: [],
-        note: { en: "Planned.", fr: "Prévu." },
+        papers: ["kabongo2026factual", "kabongo2026rank"],
       },
     ],
-    evaluation: {
-      en: "Across these axes, evaluation is a central concern: the personalized text produced by large language models calls for new metrics and benchmarks, tailored to the approaches developed in the thesis.",
-      fr: "Sur l'ensemble de ces axes, l'évaluation est une préoccupation centrale : les textes personnalisés produits par les grands modèles de langue appellent de nouvelles métriques et de nouveaux benchmarks, adaptés aux approches développées dans la thèse.",
-    },
   },
 
   /* ================================================================ EXPÉRIENCE DE RECHERCHE */

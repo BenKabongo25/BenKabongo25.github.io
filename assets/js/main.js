@@ -140,7 +140,7 @@
     `<section class="sec" id="${id}">${title ? `<div class="sec__head"><h2>${title}</h2>${extra}</div>` : ""}${body}</section>`;
 
   /* ------------------------------------------------------------ Profil (colonne) */
-  const NAV = ["home", "publications", "datasets", "thesis", "experience", "education", "talks"];
+  const NAV = ["home", "thesis", "publications", "datasets", "experience", "education", "talks"];
   const FILE = { home: "index.html", publications: "publications.html", datasets: "datasets.html", thesis: "thesis.html", experience: "experience.html", education: "education.html", talks: "talks.html" };
 
   function renderProfile() {
@@ -243,7 +243,7 @@
   pages.home = () => {
     let h = "";
     h += sec("about", "", `<h1 class="sr-only">${esc(ME)}</h1><div class="bio">${(S.about || []).map((p) => `<p>${L(p)}</p>`).join("")}</div>`);
-    if ((S.interests || []).length) h += sec("interests", esc(T.interests), `<ul class="interests">${S.interests.map((i) => `<li>${icon(i.icon)}<span>${esc(L(i.label))}</span></li>`).join("")}</ul>`);
+    if ((S.interests || []).length) h += sec("interests", esc(T.interests), `<ul class="interests">${S.interests.map((i) => `<li>${esc(L(i.label))}</li>`).join("")}</ul>`);
     if ((S.projects || []).length) h += sec("projects", esc(T.projects), `<div class="projects">${S.projects.map((p) => `
       <a class="project" href="${esc(p.url)}"${ext(p.url)}>
         <span class="project__org">${esc(L(p.org))}</span>
